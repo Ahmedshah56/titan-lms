@@ -1,0 +1,1 @@
+import {Router} from "express";import {listAssignments,createAssignment,deleteAssignment} from "../controllers/assignmentController.js";import {protect,roles} from "../middleware/auth.js";const r=Router();r.use(protect);r.get("/",listAssignments);r.post("/",roles("teacher","admin"),createAssignment);r.delete("/:id",roles("teacher","admin"),deleteAssignment);export default r;

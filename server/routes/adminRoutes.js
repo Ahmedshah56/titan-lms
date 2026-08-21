@@ -1,0 +1,13 @@
+import { Router } from "express";
+import { protect, roles } from "../middleware/auth.js";
+import { createUser, createCourse, listAdminCourses, assignCourse, enrollStudent, listCourseStudents, promoteTeacher, broadcastAnnouncement } from "../controllers/adminController.js";
+const r=Router(); r.use(protect,roles("admin"));
+r.post("/users",createUser);
+r.get("/courses",listAdminCourses);
+r.post("/courses",createCourse);
+r.patch("/courses/:courseId/teacher/:teacherId",assignCourse);
+r.post("/courses/:courseId/students/:studentId",enrollStudent);
+r.get("/courses/:courseId/students",listCourseStudents);
+r.patch("/teachers/:id/promote",promoteTeacher);
+r.post("/announcements",broadcastAnnouncement);
+export default r;

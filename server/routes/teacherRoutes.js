@@ -1,0 +1,3 @@
+import {Router} from "express";import {myCourses,createCourse,addContent} from "../controllers/courseTeacherController.js";
+import {listTeacherStudents} from "../controllers/adminController.js";import {listTeacherQuizzes,createQuiz,deleteQuiz} from "../controllers/quizTeacherController.js";import {protect,roles} from "../middleware/auth.js";const r=Router();r.use(protect,roles("teacher","admin"));r.get("/courses",myCourses);
+r.get("/students",listTeacherStudents);r.post("/courses",createCourse);r.post("/courses/:id/content",addContent);r.get("/quizzes",listTeacherQuizzes);r.post("/quizzes",createQuiz);r.delete("/quizzes/:id",deleteQuiz);export default r;

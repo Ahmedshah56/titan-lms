@@ -1,0 +1,10 @@
+import {Router} from "express";
+import {listAnnouncements,createAnnouncement,updateAnnouncement,deleteAnnouncement} from "../controllers/announcementController.js";
+import {protect,roles} from "../middleware/auth.js";
+const r=Router();
+r.use(protect);
+r.get("/",listAnnouncements);
+r.post("/",roles("teacher","admin"),createAnnouncement);
+r.patch("/:id",roles("teacher","admin"),updateAnnouncement);
+r.delete("/:id",roles("teacher","admin"),deleteAnnouncement);
+export default r;

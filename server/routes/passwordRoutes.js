@@ -1,0 +1,1 @@
+import {Router} from "express";import {forgotPassword,resetPassword} from "../controllers/passwordController.js";const r=Router();r.post("/forgot",forgotPassword);r.post("/reset/:token",resetPassword);export default r;

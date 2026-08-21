@@ -1,0 +1,1 @@
+import {Router} from 'express';import {homeData,verifyStudent} from '../controllers/publicController.js';const r=Router();r.get('/home',homeData);r.get('/students/verify/:studentId',verifyStudent);export default r;
